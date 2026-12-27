@@ -39,13 +39,13 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew testDebugUnitTest assembleRelease bundleRelease
-          cp app/build/outputs/apk/release/app-release.apk barcode-widget.apk
-          cp app/build/outputs/bundle/release/app-release.aab "barcode-widget-${GITHUB_REF_NAME}.aab"
+          cp app/build/outputs/apk/release/app-release.apk tiaozi.apk
+          cp app/build/outputs/bundle/release/app-release.aab "tiaozi-${GITHUB_REF_NAME}.aab"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            barcode-widget.apk
-            barcode-widget-${{ github.ref_name }}.aab
+            tiaozi.apk
+            tiaozi-${{ github.ref_name }}.aab
           generate_release_notes: true

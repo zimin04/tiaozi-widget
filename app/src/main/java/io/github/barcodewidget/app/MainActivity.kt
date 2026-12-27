@@ -260,7 +260,7 @@ private fun BarcodeManagerApp(
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "速刷條碼夾",
+                        text = "條子",
                         color = Color.White,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
@@ -377,7 +377,7 @@ private fun BarcodeManagerApp(
                 PreferencesTabContent(
                     prefs = prefs,
                     onPrefsChange = ::updatePrefs,
-                    onExportBackup = { exportLauncher.launch("barcode-widget-backup.json") },
+                    onExportBackup = { exportLauncher.launch("tiaozi-backup.json") },
                     onImportBackup = { importLauncher.launch(arrayOf("application/json", "*/*")) },
                     onOpenBatterySettings = {
                         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {

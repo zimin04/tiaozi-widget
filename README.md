@@ -1,6 +1,6 @@
-# 速刷條碼夾（Android 桌面條碼小工具）
+# 條子（Android 桌面條碼小工具）
 
-完全離線、零網路權限的 Android 桌面條碼小工具，支援電子發票手機條碼（Code 39）、超商會員條碼（Code 128）、13 碼會員卡（EAN-13）與 QR Code。
+完全離線、零網路權限的 Android 桌面條碼小工具，以麻將「六條」呼應條碼意象設計，支援電子發票手機條碼（Code 39）、超商會員條碼（Code 128）、13 碼會員卡（EAN-13）與 QR Code。
 
 ## 核心特色
 
@@ -22,8 +22,8 @@
 
 ## 永久最新下載連結（發佈 GitHub Releases 後可用）
 
-每次發佈 Release 時固定上傳同名檔案 `barcode-widget.apk`，永久最新下載連結即為：
+每次發佈 Release 時固定上傳同名檔案 `tiaozi.apk`，永久最新下載連結即為：
 
 ```text
-https://github.com/<您的帳號>/<Repo名稱>/releases/latest/download/barcode-widget.apk
+https://github.com/<您的帳號>/<Repo名稱>/releases/latest/download/tiaozi.apk
 ```
