@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">速刷條碼夾</string>
+    <string name="widget_label">速刷條碼小工具</string>
+    <string name="widget_description">免開 App 快速切換載具、會員條碼與 QR Code，支援雙頁翻頁與全透明背景。</string>
+</resources>
