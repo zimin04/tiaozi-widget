@@ -1,5 +1,6 @@
 package io.github.barcodewidget.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -56,6 +57,9 @@ import io.github.barcodewidget.app.widget.BarcodeAppWidgetProvider
 class FullscreenScanActivity : ComponentActivity() {
 
     private lateinit var repo: BarcodeRepository
+    private var launchedFromWidget: Boolean = true
+    private var currentInitialId by mutableStateOf<String?>(null)
+    private var allItemsState by mutableStateOf<List<BarcodeItem>>(emptyList())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,44 +70,66 @@ class FullscreenScanActivity : ComponentActivity() {
             screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
         }
 
-        val allItems = repo.getBarcodes()
-        val initialId = intent.getStringExtra(EXTRA_BARCODE_ID)
-            ?: repo.getActiveBarcode()?.id
-            ?: allItems.firstOrNull()?.id
+        applyLaunchIntent(intent)
 
         setContent {
             Surface(modifier = Modifier.fillMaxSize(), color = Color.White) {
                 FullscreenScanContent(
-                    allItems = allItems,
-                    initialId = initialId,
+                    allItems = allItemsState,
+                    initialId = currentInitialId,
                     onSelect = { item ->
                         val prefs = repo.getPrefs()
                         repo.savePrefs(prefs.copy(activeBarcodeId = item.id))
                         BarcodeAppWidgetProvider.refreshAll(this)
                     },
-                    onClose = { closeAndMaybeReturnHome() }
+                    onClose = { closeAndReturnHome() }
                 )
             }
         }
     }
 
-    private fun closeAndMaybeReturnHome() {
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        applyLaunchIntent(intent)
+    }
+
+    private fun applyLaunchIntent(launchIntent: Intent) {
+        val allItems = repo.getBarcodes()
+        allItemsState = allItems
+        launchedFromWidget = launchIntent.getBooleanExtra(EXTRA_FROM_WIDGET, true)
+        currentInitialId = launchIntent.getStringExtra(EXTRA_BARCODE_ID)
+            ?: repo.getActiveBarcode()?.id
+            ?: allItems.firstOrNull()?.id
+    }
+
+    private fun closeAndReturnHome() {
         val prefs = repo.getPrefs()
         if (prefs.autoReturnPage1 && prefs.fourthBtnMode == FourthBtnMode.PAGE && prefs.currentPage == 2) {
             val p1First = repo.getPinnedPageItems(1, prefs.fourthBtnMode).firstOrNull()?.id
             repo.savePrefs(prefs.copy(currentPage = 1, activeBarcodeId = p1First ?: prefs.activeBarcodeId))
             BarcodeAppWidgetProvider.refreshAll(this)
         }
-        finish()
+
+        if (!launchedFromWidget) {
+            // Explicitly return to the device Home Screen even when opened from inside MainActivity
+            val homeIntent = Intent(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_HOME)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            startActivity(homeIntent)
+        }
+        finishAndRemoveTask()
     }
 
     @Suppress("OVERRIDE_DEPRECATION")
     override fun onBackPressed() {
-        closeAndMaybeReturnHome()
+        closeAndReturnHome()
     }
 
     companion object {
         const val EXTRA_BARCODE_ID = "extra_barcode_id"
+        const val EXTRA_FROM_WIDGET = "extra_from_widget"
     }
 }
 
@@ -114,7 +140,7 @@ private fun FullscreenScanContent(
     onSelect: (BarcodeItem) -> Unit,
     onClose: () -> Unit
 ) {
-    var activeId by remember { mutableStateOf(initialId) }
+    var activeId by remember(initialId) { mutableStateOf(initialId) }
     val active = allItems.firstOrNull { it.id == activeId } ?: allItems.firstOrNull()
 
     Column(
@@ -299,7 +325,7 @@ private fun FullscreenScanContent(
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF111827))
         ) {
             Text(
-                text = "關閉並恢復原本螢幕亮度",
+                text = "關閉並返回桌面",
                 color = Color.White,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold

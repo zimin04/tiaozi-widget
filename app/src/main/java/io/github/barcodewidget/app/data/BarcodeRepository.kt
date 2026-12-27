@@ -75,7 +75,8 @@ class BarcodeRepository(context: Context) {
             showCodeText = prefs.getBoolean(KEY_SHOW_CODE_TEXT, true),
             autoReturnPage1 = prefs.getBoolean(KEY_AUTO_RETURN_P1, true),
             activeBarcodeId = prefs.getString(KEY_ACTIVE_ID, null),
-            releaseUrl = prefs.getString(KEY_RELEASE_URL, WidgetPrefs.DEFAULT_RELEASE_URL)
+            releaseUrl = prefs.getString(KEY_RELEASE_URL, null)
+                ?.takeIf { it.isNotBlank() && !it.contains("YOUR_ACCOUNT/barcode-widget") }
                 ?: WidgetPrefs.DEFAULT_RELEASE_URL
         )
     }

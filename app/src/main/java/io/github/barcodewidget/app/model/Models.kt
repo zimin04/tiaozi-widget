@@ -54,7 +54,7 @@ data class WidgetPrefs(
     val releaseUrl: String = DEFAULT_RELEASE_URL
 ) {
     companion object {
-        const val DEFAULT_RELEASE_URL = "https://github.com/YOUR_ACCOUNT/barcode-widget/releases/latest"
+        const val DEFAULT_RELEASE_URL = "https://github.com/zimin04/tiaozi-widget/releases/latest"
     }
 }
 

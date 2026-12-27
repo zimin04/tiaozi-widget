@@ -188,6 +188,7 @@ class BarcodeAppWidgetProvider : AppWidgetProvider() {
                     }
                     val scanIntent = Intent(context, FullscreenScanActivity::class.java).apply {
                         putExtra(FullscreenScanActivity.EXTRA_BARCODE_ID, activeItem.id)
+                        putExtra(FullscreenScanActivity.EXTRA_FROM_WIDGET, true)
                         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
                     }
                     val scanPi = PendingIntent.getActivity(

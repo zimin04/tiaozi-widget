@@ -112,6 +112,7 @@ class MainActivity : ComponentActivity() {
                             startActivity(
                                 Intent(this, FullscreenScanActivity::class.java).apply {
                                     putExtra(FullscreenScanActivity.EXTRA_BARCODE_ID, item.id)
+                                    putExtra(FullscreenScanActivity.EXTRA_FROM_WIDGET, false)
                                 }
                             )
                         },

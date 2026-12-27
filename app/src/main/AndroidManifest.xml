@@ -35,6 +35,8 @@
             android:name=".FullscreenScanActivity"
             android:excludeFromRecents="true"
             android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
             android:theme="@style/Theme.BarcodeWidget.Scan" />
 
         <receiver

@@ -4,7 +4,7 @@
 
 ## 核心特色
 
-- 移除頂部標題列，放大純白條碼顯示區（點擊條碼進入全螢幕 100% 高亮度掃碼）
+- 移除頂部標題列，放大純白條碼顯示區（點擊條碼進入全螢幕 100% 高亮度掃碼；關閉後直接返回手機桌面）
 - 4 按鍵配置：前 3 顆自訂條碼，第 4 顆可在設定切換「直接進設定」或「翻頁模式（雙頁共 6 條碼，第 2 頁第 4 鍵固定為設定）」
 - 雙排佈支援：上碼下鍵、左碼右鍵、QR 自動切換
 - 自訂背景色與透明度（支援 `0%` 全透明無外框浮於桌布）
@@ -20,10 +20,9 @@
 
 簽章設定請參考本機 `keystore/keystore.properties`（已列入 `.gitignore`，請勿將私鑰上傳至公開儲存庫）。
 
-## 永久最新下載連結（發佈 GitHub Releases 後可用）
+## 正式發佈與下載連結
 
-每次發佈 Release 時固定上傳同名檔案 `tiaozi.apk`，永久最新下載連結即為：
-
-```text
-https://github.com/<您的帳號>/<Repo名稱>/releases/latest/download/tiaozi.apk
-```
+- 永久最新 APK 下載連結：`https://github.com/zimin04/tiaozi-widget/releases/latest/download/tiaozi.apk`
+- GitHub Releases 頁面：`https://github.com/zimin04/tiaozi-widget/releases/latest`
+- 親友下載與安裝教學頁（開啟 GitHub Pages `/docs` 後啟用）：`https://zimin04.github.io/tiaozi-widget/`
+- 隱私權政策（Play 商店必填）：`https://zimin04.github.io/tiaozi-widget/privacy-policy.html`
